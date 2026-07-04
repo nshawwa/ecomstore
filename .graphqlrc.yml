@@ -1,0 +1,19 @@
+schema: ./graphql/schema/schema.graphql
+documents: ./src/**/*.{graphql,js,ts,jsx,tsx}
+extensions:
+  codegen:
+    config:
+      scalars:
+        JSON: "Record<string, unknown>"
+        BigFloat: string
+        BigInt: string
+        Cursor: string
+        Date: string
+        Datetime: string
+        UUID: string
+    generates:
+      ./src/gql:
+        preset: gql-tag-operations-preset
+    hooks:
+      afterOneFileWrite:
+        - prettier --write
